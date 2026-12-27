@@ -1,0 +1,614 @@
+{
+  "Uuid": "9f324951-7819-42de-975e-f8d5415d7b03",
+  "IsCustomNode": false,
+  "Description": "",
+  "Name": "corrector de pendiente sanitaria",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [
+    {
+      "Id": "e7e1acc3c27d43ffbb5b5a1317065056",
+      "Name": "interruptor",
+      "Type": "boolean",
+      "Type2": "boolean",
+      "Value": "true",
+      "Description": "Permite la selección entre \"True\" (verdadero) y \"False\" (falso)."
+    },
+    {
+      "Id": "ca5a528c5bac49ea84cc17237fed37a1",
+      "Name": "modo simulacion",
+      "Type": "boolean",
+      "Type2": "boolean",
+      "Value": "true",
+      "Description": "Permite la selección entre \"True\" (verdadero) y \"False\" (falso)."
+    },
+    {
+      "Id": "efd7f4e3687040bcba0d27b8d9ecafda",
+      "Name": "seleccion de red",
+      "Type": "selection",
+      "Type2": "hostSelection",
+      "Value": "ee032902-5fdd-48ed-af12-0831566e73d5-000f96e0",
+      "Description": "Selecciona un elemento de modelo en el documento"
+    },
+    {
+      "Id": "e904984ee7c341e196d37345dc206512",
+      "Name": "Number",
+      "Type": "number",
+      "Type2": "number",
+      "Value": "2.000",
+      "NumberType": "Double",
+      "Description": "Crea un número."
+    }
+  ],
+  "Outputs": [
+    {
+      "Id": "6e07ef02af5343928ee0a4de8c051d75",
+      "Name": "Watch",
+      "Type": "unknown",
+      "InitialValue": "",
+      "Description": "Muestra la salida de un nodo."
+    },
+    {
+      "Id": "37a78e250c374aae91294d0f6fd5d59c",
+      "Name": "Watch",
+      "Type": "string",
+      "InitialValue": "Simulación Finalizada (No se modificó nada)",
+      "Description": "Muestra la salida de un nodo."
+    }
+  ],
+  "Nodes": [
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "e7e1acc3c27d43ffbb5b5a1317065056",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "ad346d93c7794e1b9dfa3654c5d4954b",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Permite la selección entre \"True\" (verdadero) y \"False\" (falso).",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "ca5a528c5bac49ea84cc17237fed37a1",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "fe4f181355f44478b45b2bae830a2b4d",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Permite la selección entre \"True\" (verdadero) y \"False\" (falso).",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "Dynamo.Nodes.DSModelElementSelection, DSRevitNodesUI",
+      "NodeType": "ExtensionNode",
+      "InstanceId": [
+        "ee032902-5fdd-48ed-af12-0831566e73d5-000f96e0"
+      ],
+      "Id": "efd7f4e3687040bcba0d27b8d9ecafda",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "345db9402a8f42068d80dd76dfba1778",
+          "Name": "Element",
+          "Description": "Los elementos seleccionados",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Selecciona un elemento de modelo en el documento"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "e904984ee7c341e196d37345dc206512",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "3b052054bf9a4fd6841eca37aa46a956",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Crea un número.",
+      "InputValue": 2.0
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# =============================================\r\n# CORRECTOR DE PENDIENTES SANITARIAS (MEP) - v2\r\n# Categoría: Instalaciones - Geometría Espacial\r\n# =============================================\r\n\r\nimport clr\r\nimport sys\r\nimport math\r\n\r\nclr.AddReference('RevitAPI')\r\nfrom Autodesk.Revit.DB import *\r\nfrom Autodesk.Revit.DB.Plumbing import Pipe\r\n\r\nclr.AddReference('RevitServices')\r\nfrom RevitServices.Persistence import DocumentManager\r\nfrom RevitServices.Transactions import TransactionManager\r\n\r\ndoc = DocumentManager.Instance.CurrentDBDocument\r\n\r\n# --- 1. DEFINICIÓN DE INPUTS ---\r\nrun_script = IN[0]\r\nsimular = IN[1] if len(IN) > 1 else False\r\nseleccion_cruda = UnwrapElement(IN[2]) if len(IN) > 2 else []\r\npendiente_deseada = IN[3] if len(IN) > 3 else 1.00  # Porcentaje (ej: 2.0 para 2%)\r\n\r\nif not isinstance(seleccion_cruda, list):\r\n    seleccion_cruda = [seleccion_cruda]\r\n\r\ntuberias = [t for t in seleccion_cruda if isinstance(t, Pipe)]\r\n\r\n\r\n# --- 2. SENTIDO DE FLUJO POR EL SISTEMA (no por la cota Z actual) ---\r\ndef obtener_direccion_por_sistema(tubo, p0, p1):\r\n    \"\"\"\r\n    Busca el conector de ENTRADA (aguas arriba) del tubo usando el sistema de\r\n    piping, en vez de asumir que el extremo más alto actual es el correcto.\r\n    Devuelve (punto_entrada, punto_salida, indice_salida) o None si no se\r\n    pudo determinar (sistema sin flujo calculado, tubo no conectado, etc.)\r\n    \"\"\"\r\n    try:\r\n        for conn in tubo.ConnectorManager.Connectors:\r\n            if conn.Direction == FlowDirectionType.In:\r\n                origen = conn.Origin\r\n                d0 = origen.DistanceTo(p0)\r\n                d1 = origen.DistanceTo(p1)\r\n                if d0 <= d1:\r\n                    return (p0, p1, 1)\r\n                else:\r\n                    return (p1, p0, 0)\r\n    except Exception:\r\n        pass\r\n    return None\r\n\r\n\r\n# --- 3. LÓGICA PRINCIPAL ---\r\nif not run_script:\r\n    OUT = [\"Esperando ejecución...\", [], []]\r\nelif not tuberias:\r\n    OUT = [\"ERROR: No hay tuberías válidas en la selección.\", [], []]\r\nelif pendiente_deseada < 0:\r\n    OUT = [\"ERROR: La pendiente debe ser un valor mayor o igual a 0.\", [], []]\r\nelse:\r\n    reporte = []\r\n    elementos_procesados = []\r\n    pendiente_decimal = pendiente_deseada / 100.0\r\n\r\n    UMBRAL_VERTICAL = 0.01       # pies (~3 mm): por debajo, se considera bajante vertical\r\n    TOLERANCIA_PENDIENTE = 0.05  # puntos porcentuales: si ya está así de cerca, no se toca\r\n\r\n    # --- Fase de cálculo: corre igual en Simulación y en modo real, así la\r\n    # simulación refleja EXACTAMENTE lo que pasaría al aplicar de verdad. ---\r\n    trabajo = []\r\n    for tubo in tuberias:\r\n        try:\r\n            loc_curve = tubo.Location\r\n            if not isinstance(loc_curve, LocationCurve):\r\n                reporte.append(\"OMITIDO -> Tubo {}: no tiene geometría de línea editable.\".format(tubo.Id.ToString()))\r\n                continue\r\n\r\n            curva = loc_curve.Curve\r\n            p0 = curva.GetEndPoint(0)\r\n            p1 = curva.GetEndPoint(1)\r\n\r\n            distancia_xy = math.sqrt((p1.X - p0.X) ** 2 + (p1.Y - p0.Y) ** 2)\r\n            if distancia_xy < UMBRAL_VERTICAL:\r\n                reporte.append(\"OMITIDO -> Tubo {}: es vertical (bajante/columna), no aplica pendiente horizontal.\".format(tubo.Id.ToString()))\r\n                continue\r\n\r\n            resultado = obtener_direccion_por_sistema(tubo, p0, p1)\r\n            if resultado is not None:\r\n                punto_entrada, punto_salida, indice_salida = resultado\r\n            else:\r\n                # No se pudo confirmar por el sistema: se asume que el extremo con\r\n                # mayor Z actual es la entrada. Si el tubo ya estaba mal (pendiente\r\n                # invertida), esta suposición puede estar equivocada - por eso se avisa.\r\n                punto_entrada = p0 if p0.Z >= p1.Z else p1\r\n                punto_salida = p1 if p0.Z >= p1.Z else p0\r\n                indice_salida = 1 if p0.Z >= p1.Z else 0\r\n                reporte.append(\r\n                    \"ADVERTENCIA Tubo {}: no se pudo confirmar el sentido de flujo por el sistema de \"\r\n                    \"piping; se asumió que el extremo más alto actual es la entrada. Revisar a mano, \"\r\n                    \"sobre todo si este tubo ya tenía la pendiente invertida.\".format(tubo.Id.ToString())\r\n                )\r\n\r\n            pendiente_actual = (abs(punto_entrada.Z - punto_salida.Z) / distancia_xy) * 100.0\r\n\r\n            if abs(pendiente_actual - pendiente_deseada) <= TOLERANCIA_PENDIENTE:\r\n                reporte.append(\"OK -> Tubo {}: ya tiene {:.2f}% de pendiente, dentro de tolerancia. Sin cambios.\".format(\r\n                    tubo.Id.ToString(), pendiente_actual))\r\n                continue\r\n\r\n            caida = distancia_xy * pendiente_decimal\r\n            nueva_z_salida = punto_entrada.Z - caida\r\n            nuevo_punto_salida = XYZ(punto_salida.X, punto_salida.Y, nueva_z_salida)\r\n            nueva_linea = Line.CreateBound(punto_entrada, nuevo_punto_salida) if indice_salida == 1 else Line.CreateBound(nuevo_punto_salida, punto_entrada)\r\n\r\n            trabajo.append((tubo, nueva_linea, pendiente_actual))\r\n\r\n            if simular:\r\n                reporte.append(\"SIMULACIÓN -> Tubo {}: {:.2f}% -> {:.2f}%.\".format(\r\n                    tubo.Id.ToString(), pendiente_actual, pendiente_deseada))\r\n\r\n        except Exception as e_item:\r\n            reporte.append(\"ERROR al calcular Tubo {}: {}\".format(tubo.Id.ToString(), str(e_item)))\r\n\r\n    # --- Fase de escritura: solo corre si NO es simulación ---\r\n    if simular:\r\n        OUT = [\"Simulación Finalizada (No se modificó nada)\", reporte, [t[0] for t in trabajo]]\r\n\r\n    elif not trabajo:\r\n        OUT = [\"Corrección Finalizada\", reporte + [\"Ningún tubo requería cambios.\"], []]\r\n\r\n    else:\r\n        TransactionManager.Instance.EnsureInTransaction(doc)\r\n        try:\r\n            for tubo, nueva_linea, pendiente_actual in trabajo:\r\n                try:\r\n                    tubo.Location.Curve = nueva_linea\r\n                    reporte.append(\"MODIFICADO -> Tubo {}: {:.2f}% -> {:.2f}%.\".format(\r\n                        tubo.Id.ToString(), pendiente_actual, pendiente_deseada))\r\n                    elementos_procesados.append(tubo)\r\n                except Exception as e_item:\r\n                    reporte.append(\"ERROR al modificar Tubo {}: {}\".format(tubo.Id.ToString(), str(e_item)))\r\n\r\n            TransactionManager.Instance.TransactionTaskDone()\r\n            OUT = [\"Corrección Finalizada con Éxito\", reporte, elementos_procesados]\r\n\r\n        except Exception as e:\r\n            TransactionManager.Instance.TransactionTaskDone()\r\n            reporte.append(\"ERROR crítico: \" + str(e))\r\n            OUT = [\"ERROR crítico (revisar el reporte para ver qué se alcanzó a modificar)\", reporte, elementos_procesados]\r\n\r\n",
+      "Engine": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "584faff0ffce4f51bd79d4de247d96ac",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "c579516599734c2986bd073ce0034e21",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "b940885b13584cb2b5f7b7e48a0fd02c",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "06729273748e463cb76756f0533591a9",
+          "Name": "IN[2]",
+          "Description": "Input #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "c85ba4a297024773aa4012742b71c6d4",
+          "Name": "IN[3]",
+          "Description": "Input #3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "09f04f05b7b94702b59cb5797b721629",
+          "Name": "OUT",
+          "Description": "Resultado de la secuencia de comandos de Python",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Ejecuta una secuencia de comandos de Python incrustada."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "2e67221f53be483187fe7c06f0ddbd4a",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "e22e13264b6a4d52a12b757c8a514ef0",
+          "Name": "list",
+          "Description": "Lista de la cual se debe recuperar un elemento.\n\nvar[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "3d61d4e6bfb04635a5092d332a607862",
+          "Name": "index",
+          "Description": "El índice del elemento que se debe recuperar.\n\nint",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "0827d6668a3040d2b6b635ef5569c4a0",
+          "Name": "item",
+          "Description": "Elemento de la lista en el índice especificado.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "DSCore.List.GetItemAtIndex@var[]..[],int",
+      "Replication": "Auto",
+      "Description": "Devuelve un elemento de la lista especificada que se encuentra en el índice indicado.\n\nList.GetItemAtIndex (list: var[]..[], index: int): var[]..[]"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "dbdf8154b2bd42369adbe71b9462f28b",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "664043c4a4ee44638c77b2845b2b43c8",
+          "Name": "list",
+          "Description": "Lista de la cual se debe recuperar un elemento.\n\nvar[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "fde12a1657944a8f878e18f2aaacbcf2",
+          "Name": "index",
+          "Description": "El índice del elemento que se debe recuperar.\n\nint",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "db7849faf29c4121bf826e985b4785a0",
+          "Name": "item",
+          "Description": "Elemento de la lista en el índice especificado.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "DSCore.List.GetItemAtIndex@var[]..[],int",
+      "Replication": "Auto",
+      "Description": "Devuelve un elemento de la lista especificada que se encuentra en el índice indicado.\n\nList.GetItemAtIndex (list: var[]..[], index: int): var[]..[]"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "a54d53c87a894425b3137a6f64ea50a5",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "1fc68046dc0b4eefa08ab9b6e5e9f1a6",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Crea un número.",
+      "InputValue": 0.0
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "c2ea7150409e476db644e6979db21865",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "5951448cf65948079abbee809204844d",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Crea un número.",
+      "InputValue": 1.0
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 200.0,
+      "WatchHeight": 200.0,
+      "Id": "6e07ef02af5343928ee0a4de8c051d75",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "4c5d8926a3f0422da3fd21765724e2aa",
+          "Name": "",
+          "Description": "Nodo desde el que se mostrará la salida",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "9aa0832f6d724f50873cfaf389125ab1",
+          "Name": "",
+          "Description": "Salida del nodo",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Muestra la salida de un nodo."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 342.0,
+      "WatchHeight": 40.0,
+      "Id": "37a78e250c374aae91294d0f6fd5d59c",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "2bd43217cb324eee9b530c5d4d1644f1",
+          "Name": "",
+          "Description": "Nodo desde el que se mostrará la salida",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "721c45a5325e461ab3ea9ec377a66792",
+          "Name": "",
+          "Description": "Salida del nodo",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Muestra la salida de un nodo."
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "ad346d93c7794e1b9dfa3654c5d4954b",
+      "End": "c579516599734c2986bd073ce0034e21",
+      "Id": "697f309a6bcf40c291286574851587b0",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "fe4f181355f44478b45b2bae830a2b4d",
+      "End": "b940885b13584cb2b5f7b7e48a0fd02c",
+      "Id": "73d2458c5f194015a0fb01edccaf8939",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "345db9402a8f42068d80dd76dfba1778",
+      "End": "06729273748e463cb76756f0533591a9",
+      "Id": "a43d182f870e48b3b9d2653a7ad2cdf1",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "3b052054bf9a4fd6841eca37aa46a956",
+      "End": "c85ba4a297024773aa4012742b71c6d4",
+      "Id": "37344382fc834ddf8e21a1138b4ef08f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "09f04f05b7b94702b59cb5797b721629",
+      "End": "e22e13264b6a4d52a12b757c8a514ef0",
+      "Id": "e7d5d0bc6856402396aa03d1f6d3ee3a",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "09f04f05b7b94702b59cb5797b721629",
+      "End": "664043c4a4ee44638c77b2845b2b43c8",
+      "Id": "33f212cefabc4c599cd604d45775759d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "0827d6668a3040d2b6b635ef5569c4a0",
+      "End": "4c5d8926a3f0422da3fd21765724e2aa",
+      "Id": "90fe6ae4d9c5417da9cc623c1c4ca41d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "db7849faf29c4121bf826e985b4785a0",
+      "End": "2bd43217cb324eee9b530c5d4d1644f1",
+      "Id": "fefb644cefe24671aaaef3016ae40a68",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "1fc68046dc0b4eefa08ab9b6e5e9f1a6",
+      "End": "fde12a1657944a8f878e18f2aaacbcf2",
+      "Id": "6b44a322273e46c9b15e7b1ce7b4774b",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "5951448cf65948079abbee809204844d",
+      "End": "3d61d4e6bfb04635a5092d332a607862",
+      "Id": "357a0b57addf404cb1bb3e837e57dbbd",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "EnableLegacyPolyCurveBehavior": null,
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [
+    {
+      "ExtensionGuid": "28992e1d-abb9-417f-8b1b-05e053bee670",
+      "Name": "Propiedades",
+      "Version": "3.6",
+      "Data": {}
+    },
+    {
+      "ExtensionGuid": "DFBD9CC0-DB40-457A-939E-8C8555555A9D",
+      "Name": "Generative Design",
+      "Version": "9.1",
+      "Data": {}
+    }
+  ],
+  "Author": "",
+  "Linting": {
+    "activeLinter": "Ninguno",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.6.0.9395",
+      "RunType": "Automatic",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Vista preliminar en segundo plano",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "e7e1acc3c27d43ffbb5b5a1317065056",
+        "Name": "interruptor",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 321.0,
+        "Y": 112.0
+      },
+      {
+        "Id": "ca5a528c5bac49ea84cc17237fed37a1",
+        "Name": "modo simulacion",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 308.0,
+        "Y": 230.0
+      },
+      {
+        "Id": "efd7f4e3687040bcba0d27b8d9ecafda",
+        "Name": "seleccion de red",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 275.0,
+        "Y": 370.0
+      },
+      {
+        "Id": "e904984ee7c341e196d37345dc206512",
+        "Name": "Number",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 303.0,
+        "Y": 505.0
+      },
+      {
+        "Id": "584faff0ffce4f51bd79d4de247d96ac",
+        "Name": "Python Script",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 573.0,
+        "Y": 206.0
+      },
+      {
+        "Id": "2e67221f53be483187fe7c06f0ddbd4a",
+        "Name": "List.GetItemAtIndex",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 871.0,
+        "Y": 84.0
+      },
+      {
+        "Id": "dbdf8154b2bd42369adbe71b9462f28b",
+        "Name": "List.GetItemAtIndex",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 892.3331233463525,
+        "Y": 307.15068665742723
+      },
+      {
+        "Id": "a54d53c87a894425b3137a6f64ea50a5",
+        "Name": "Number",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 777.0,
+        "Y": 450.0
+      },
+      {
+        "Id": "c2ea7150409e476db644e6979db21865",
+        "Name": "Number",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 662.0,
+        "Y": 70.0
+      },
+      {
+        "Id": "6e07ef02af5343928ee0a4de8c051d75",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1166.8733778505732,
+        "Y": 55.904497921128836
+      },
+      {
+        "Id": "37a78e250c374aae91294d0f6fd5d59c",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1147.3256898072318,
+        "Y": 368.97618747637654
+      }
+    ],
+    "Annotations": [],
+    "X": 52.709499999999935,
+    "Y": -55.07050000000004,
+    "Zoom": 0.992125
+  }
+}

@@ -1,0 +1,1019 @@
+{
+  "Uuid": "86411100-83eb-4fc2-a88f-9151a2aa7a0c",
+  "IsCustomNode": false,
+  "Description": "",
+  "Name": "Generador Automaticos de Cielorrasos",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [
+    {
+      "Id": "2a7ad98e4469416c8e15d7d3488cfd21",
+      "Name": "Ceiling Types",
+      "Type": "selection",
+      "Type2": "dropdownSelection",
+      "Value": "",
+      "Description": "Todos los tipos de techo disponibles en el documento.",
+      "SelectedIndex": -1
+    },
+    {
+      "Id": "438543ccd8a445df94920b93258ea4f5",
+      "Name": "Levels",
+      "Type": "selection",
+      "Type2": "dropdownSelection",
+      "Value": "",
+      "Description": "Selecciona un nivel en el documento activo",
+      "SelectedIndex": -1
+    },
+    {
+      "Id": "e30a02bc053d4f1a9344224444b4defc",
+      "Name": "Number",
+      "Type": "number",
+      "Type2": "number",
+      "Value": "0",
+      "NumberType": "Double",
+      "Description": "Crea un número."
+    },
+    {
+      "Id": "b6178070ed0847bab85a53523b63239d",
+      "Name": "Boolean",
+      "Type": "boolean",
+      "Type2": "boolean",
+      "Value": "false",
+      "Description": "Permite la selección entre \"True\" (verdadero) y \"False\" (falso)."
+    },
+    {
+      "Id": "c8cc3dc1391b4264857b15ba5b935e29",
+      "Name": "String",
+      "Type": "string",
+      "Type2": "string",
+      "Value": "",
+      "Description": "Crea una cadena."
+    },
+    {
+      "Id": "80761da7ea0a4a98b283ef8178b9e82b",
+      "Name": "String",
+      "Type": "string",
+      "Type2": "string",
+      "Value": "",
+      "Description": "Crea una cadena."
+    },
+    {
+      "Id": "f9625c55923844bbb4e21f8754474e81",
+      "Name": "Ceiling Types",
+      "Type": "selection",
+      "Type2": "dropdownSelection",
+      "Value": "Falso techo 2 de placa de yeso laminado",
+      "Description": "Todos los tipos de techo disponibles en el documento.",
+      "SelectedIndex": 1
+    },
+    {
+      "Id": "0b9cf3b6a6c04fcc9773aa447d0c7e72",
+      "Name": "Ceiling Types",
+      "Type": "selection",
+      "Type2": "dropdownSelection",
+      "Value": "Cielo raso de cubierta 1",
+      "Description": "Todos los tipos de techo disponibles en el documento.",
+      "SelectedIndex": 0
+    }
+  ],
+  "Outputs": [
+    {
+      "Id": "fd0dd4afd5134148a17e0e2196046b68",
+      "Name": "Watch",
+      "Type": "string",
+      "InitialValue": "Esperando ejecución... Cambia el nodo 'Run' a True.",
+      "Description": "Muestra la salida de un nodo."
+    },
+    {
+      "Id": "c42bb35997ce4845aac3ba87944d6b80",
+      "Name": "Watch",
+      "Type": "unknown",
+      "InitialValue": "",
+      "Description": "Muestra la salida de un nodo."
+    }
+  ],
+  "Nodes": [
+    {
+      "ConcreteType": "DSRevitNodesUI.Categories, DSRevitNodesUI",
+      "SelectedIndex": 420,
+      "SelectedString": "OST_Rooms",
+      "Id": "0cadaad24aa84990a1b7ddfa3de4e9d3",
+      "NodeType": "ExtensionNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "ebc8a7a4d3ca4aed8689cee53cbfd286",
+          "Name": "Category",
+          "Description": "La categoría seleccionada",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Todas las categorías integradas"
+    },
+    {
+      "ConcreteType": "DSRevitNodesUI.ElementsOfCategory, DSRevitNodesUI",
+      "Id": "b0e7b9fe4794495b896c1f3a475a41ff",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "a162466736064a869b53e230a0fde6f0",
+          "Name": "Category",
+          "Description": "La categoría",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "050732f984674c55a975a393450943f1",
+          "Name": "Elements",
+          "Description": "Una clase de elemento.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Obtiene todos los elementos de la categoría especificada en el modelo"
+    },
+    {
+      "ConcreteType": "DSRevitNodesUI.CeilingTypes, DSRevitNodesUI",
+      "SelectedIndex": -1,
+      "SelectedString": "",
+      "Id": "2a7ad98e4469416c8e15d7d3488cfd21",
+      "NodeType": "ExtensionNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "f3b612ec34454b99bd6db2947b09df2e",
+          "Name": "Ceiling Type",
+          "Description": "Ceiling Type seleccionado",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Todos los tipos de techo disponibles en el documento."
+    },
+    {
+      "ConcreteType": "DSRevitNodesUI.Levels, DSRevitNodesUI",
+      "SelectedIndex": -1,
+      "SelectedString": "",
+      "Id": "438543ccd8a445df94920b93258ea4f5",
+      "NodeType": "ExtensionNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "b23fad509963464ba5634cf98429ac66",
+          "Name": "Levels",
+          "Description": "Levels seleccionado",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Selecciona un nivel en el documento activo"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "e30a02bc053d4f1a9344224444b4defc",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "ce23bb5f5c114787bc514cb684651b59",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Crea un número.",
+      "InputValue": 0.0
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "b6178070ed0847bab85a53523b63239d",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "af9467d2b7444f878772e904ef6adc1b",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Permite la selección entre \"True\" (verdadero) y \"False\" (falso).",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.CreateList, CoreNodeModels",
+      "VariableInputPorts": true,
+      "Id": "420cd8c5e74448fd8ea22d6f4d67db5d",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "e959c712cc094030abc3477896d84e79",
+          "Name": "item0",
+          "Description": "Índice de elemento núm.0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "04f98ee4bf324cc9b8c4a199456d0477",
+          "Name": "item1",
+          "Description": "Índice de elemento núm.1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "1d95ebede17e42a69b28b2f78c6efc21",
+          "Name": "list",
+          "Description": "Una lista (tipo: var[]..[])",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Crea una nueva lista a partir de las entradas especificadas."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "SerializedWidth": 0.0,
+      "SerializedHeight": 0.0,
+      "Id": "c8cc3dc1391b4264857b15ba5b935e29",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "d0344de5dd8d464185e1c2511126abbc",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Crea una cadena.",
+      "InputValue": ""
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "SerializedWidth": 0.0,
+      "SerializedHeight": 0.0,
+      "Id": "80761da7ea0a4a98b283ef8178b9e82b",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "6efbd39fb4ca4d40b6bbb39fc38faed7",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Crea una cadena.",
+      "InputValue": ""
+    },
+    {
+      "ConcreteType": "CoreNodeModels.CreateList, CoreNodeModels",
+      "VariableInputPorts": true,
+      "Id": "3607635929cf4eae8e5b0df9c175d79e",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "927465a2efde43ca85a5b96cffe0d9ca",
+          "Name": "item0",
+          "Description": "Índice de elemento núm.0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "6293e74c7c7f4cc6bce214394519dd2c",
+          "Name": "item1",
+          "Description": "Índice de elemento núm.1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "4c967c8134254775845775bc02eb61b0",
+          "Name": "list",
+          "Description": "Una lista (tipo: var[]..[])",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Crea una nueva lista a partir de las entradas especificadas."
+    },
+    {
+      "ConcreteType": "DSRevitNodesUI.CeilingTypes, DSRevitNodesUI",
+      "SelectedIndex": 1,
+      "SelectedString": "Falso techo 2 de placa de yeso laminado",
+      "Id": "f9625c55923844bbb4e21f8754474e81",
+      "NodeType": "ExtensionNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "356f2b3d24724209a18d5787bb9f8b5f",
+          "Name": "Ceiling Type",
+          "Description": "Ceiling Type seleccionado",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Todos los tipos de techo disponibles en el documento."
+    },
+    {
+      "ConcreteType": "DSRevitNodesUI.CeilingTypes, DSRevitNodesUI",
+      "SelectedIndex": 0,
+      "SelectedString": "Cielo raso de cubierta 1",
+      "Id": "0b9cf3b6a6c04fcc9773aa447d0c7e72",
+      "NodeType": "ExtensionNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "9898ba662c0d45789181daae518e570e",
+          "Name": "Ceiling Type",
+          "Description": "Ceiling Type seleccionado",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Todos los tipos de techo disponibles en el documento."
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "\r\n\r\nimport clr\r\nimport sys\r\n\r\nclr.AddReference('RevitAPI')\r\nfrom Autodesk.Revit.DB import *\r\n\r\nclr.AddReference('RevitServices')\r\nfrom RevitServices.Persistence import DocumentManager\r\nfrom RevitServices.Transactions import TransactionManager\r\nfrom System.Collections.Generic import List\r\n\r\ndoc = DocumentManager.Instance.CurrentDBDocument\r\n\r\n\r\nrun_script = IN[0]\r\n\r\n\r\nhabitaciones = UnwrapElement(IN[1]) if len(IN) > 1 else []\r\nif not isinstance(habitaciones, list):\r\n    habitaciones = [habitaciones]\r\n\r\n\r\ntipo_default = UnwrapElement(IN[2])\r\n\r\n\r\nnivel = UnwrapElement(IN[3])\r\n\r\n\r\naltura_desfase = IN[4]\r\n\r\n\r\nnombres_clave = IN[5] if IN[5] else []\r\ntipos_mapeados = UnwrapElement(IN[6]) if IN[6] else []\r\n\r\n\r\nif not run_script:\r\n    OUT = [\"Esperando ejecución... Cambia el nodo 'Run' a True.\", [], []]\r\nelif tipo_default is None or nivel is None:\r\n    OUT = [\"ERROR CRÍTICO: Debes conectar un Tipo de Cielorraso y un Nivel válido.\", [], []]\r\nelif not habitaciones:\r\n    OUT = [\"ERROR CRÍTICO: No se recibieron habitaciones en IN[1].\", [], []]\r\nelse:\r\n    cielorrasos_creados = []\r\n    reporte = []\r\n\r\n    # Diccionario de mapeo palabra clave -> tipo de cielorraso\r\n    diccionario_mapeo = {}\r\n    if len(nombres_clave) == len(tipos_mapeados) and len(nombres_clave) > 0:\r\n        for i in range(len(nombres_clave)):\r\n            diccionario_mapeo[nombres_clave[i].lower()] = tipos_mapeados[i]\r\n    elif len(nombres_clave) > 0 or len(tipos_mapeados) > 0:\r\n        reporte.append(\"ADVERTENCIA: IN[5] e IN[6] no coinciden en longitud. Se usa el tipo por defecto para todas las habitaciones.\")\r\n\r\n   \r\n    claves_ordenadas = sorted(diccionario_mapeo.keys(), key=len, reverse=True)\r\n\r\n    \r\n    cielorrasos_existentes = FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_Ceilings).WhereElementIsNotElementType().ToElements()\r\n    bb_existentes = []\r\n    for c in cielorrasos_existentes:\r\n        param_nivel = c.get_Parameter(BuiltInParameter.LEVEL_PARAM)\r\n        if param_nivel and param_nivel.AsElementId() == nivel.Id:\r\n            bb = c.get_BoundingBox(None)\r\n            if bb is not None:\r\n                bb_existentes.append(bb)\r\n\r\n    TransactionManager.Instance.EnsureInTransaction(doc)\r\n\r\n  \r\n    for room in habitaciones:\r\n        try:\r\n            if room is None or room.Area == 0 or room.Location is None:\r\n                reporte.append(\"OMITIDO: Habitación {} no está colocada o cerrada.\".format(\r\n                    room.Id.ToString() if room else \"desconocida\"))\r\n                continue\r\n\r\n            param_nombre = room.get_Parameter(BuiltInParameter.ROOM_NAME)\r\n            nombre_room = param_nombre.AsString().lower() if (param_nombre and param_nombre.HasValue) else \"sin_nombre_{}\".format(room.Id.ToString())\r\n\r\n            \r\n            duplicado = False\r\n            for bb in bb_existentes:\r\n                centro = (bb.Min + bb.Max) / 2\r\n                try:\r\n                    if room.IsPointInRoom(centro):\r\n                        duplicado = True\r\n                        break\r\n                except Exception:\r\n                    pass\r\n            if duplicado:\r\n                reporte.append(\"OMITIDO: Ya existe un cielorraso en '{}'.\".format(nombre_room))\r\n                continue\r\n\r\n            # Mapeo Inteligente (coincidencia más específica primero)\r\n            tipo_a_usar = tipo_default\r\n            for clave in claves_ordenadas:\r\n                if clave in nombre_room:\r\n                    tipo_a_usar = diccionario_mapeo[clave]\r\n                    break\r\n\r\n            # Obtener bordes (Contours)\r\n            opciones_borde = SpatialElementBoundaryOptions()\r\n            segmentos_borde = room.GetBoundarySegments(opciones_borde)\r\n\r\n            if segmentos_borde is None or len(segmentos_borde) == 0:\r\n                reporte.append(\"OMITIDO: Habitación {} sin bordes válidos.\".format(nombre_room))\r\n                continue\r\n\r\n            # Solución al bug de las columnas: juntar todos los loops en una sola lista\r\n            loop_list = List[CurveLoop]()\r\n            for lista_segmentos in segmentos_borde:\r\n                curve_loop = CurveLoop()\r\n                for segmento in lista_segmentos:\r\n                    curve_loop.Append(segmento.GetCurve())\r\n                loop_list.Add(curve_loop)\r\n\r\n            # Crear la geometría (una sola vez por habitación)\r\n            nuevo_cielorraso = Ceiling.Create(doc, loop_list, tipo_a_usar.Id, nivel.Id)\r\n\r\n           \r\n            if altura_desfase is not None:\r\n                param_altura = nuevo_cielorraso.get_Parameter(BuiltInParameter.CEILING_HEIGHTABOVELEVEL_PARAM)\r\n                altura_pies = altura_desfase / 0.3048\r\n                param_altura.Set(altura_pies)\r\n\r\n            cielorrasos_creados.append(nuevo_cielorraso)\r\n            reporte.append(\"ÉXITO: Cielorraso creado en '{}' con el tipo '{}'.\".format(nombre_room, tipo_a_usar.Name))\r\n\r\n        except Exception as e:\r\n            reporte.append(\"ERROR en habitación {}: {}\".format(room.Id.ToString(), str(e)))\r\n\r\n    TransactionManager.Instance.TransactionTaskDone()\r\n\r\n   \r\n    OUT = [\"Ejecución Finalizada\", reporte, cielorrasos_creados]\r\n",
+      "Engine": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "6589fc40bafa4d7b81ecd7b97a136036",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "4136bcc52f734153996d86c1855e57d9",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "399d4a5a96474ba1a4e63980c239382d",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "65ac6bebfa8347b8956668522614838c",
+          "Name": "IN[2]",
+          "Description": "Input #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "61c6a7dbe88b462f966f43269354738d",
+          "Name": "IN[3]",
+          "Description": "Input #3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "91c3e2574345439f8fc14c5155b9c0dd",
+          "Name": "IN[4]",
+          "Description": "Input #4",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "8d74624d271a4ea2b222b0cde9deda67",
+          "Name": "IN[5]",
+          "Description": "Input #5",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "d5fe3e4d4f6842619901923da9166742",
+          "Name": "IN[6]",
+          "Description": "Input #6",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "91787403d5974b3bbc99fb6b1754d19c",
+          "Name": "OUT",
+          "Description": "Resultado de la secuencia de comandos de Python",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Ejecuta una secuencia de comandos de Python incrustada."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "23937a44ee72413cabb48c745074c3cb",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "6217e747d296403a88271cb27be4d975",
+          "Name": "list",
+          "Description": "Lista de la cual se debe recuperar un elemento.\n\nvar[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "bbd987f27fb04bb6a91ffedff3b1b525",
+          "Name": "index",
+          "Description": "El índice del elemento que se debe recuperar.\n\nint",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "7143302354e540c0b5acae7ed45a7f34",
+          "Name": "item",
+          "Description": "Elemento de la lista en el índice especificado.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "DSCore.List.GetItemAtIndex@var[]..[],int",
+      "Replication": "Auto",
+      "Description": "Devuelve un elemento de la lista especificada que se encuentra en el índice indicado.\n\nList.GetItemAtIndex (list: var[]..[], index: int): var[]..[]"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "7974a8629666475e86e760129fdd0fa4",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "480f43d35bc34cd68edc3d34c20a3123",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Crea un número.",
+      "InputValue": 0.0
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 402.0,
+      "WatchHeight": 200.0,
+      "Id": "fd0dd4afd5134148a17e0e2196046b68",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "ec4c997edc904234a1f11fb225662eeb",
+          "Name": "",
+          "Description": "Nodo desde el que se mostrará la salida",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "72e244fb5d464f209cfee3a5f971eb53",
+          "Name": "",
+          "Description": "Salida del nodo",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Muestra la salida de un nodo."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "daca4b69784f4f7187847bf19b0523a6",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "cc784e524dd8455b8984d55b7bca05c1",
+          "Name": "list",
+          "Description": "Lista de la cual se debe recuperar un elemento.\n\nvar[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "7ae30616532e45bda0a2ce70e5cd2d42",
+          "Name": "index",
+          "Description": "El índice del elemento que se debe recuperar.\n\nint",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "51b47a11c8964704bf3450ca056d000e",
+          "Name": "item",
+          "Description": "Elemento de la lista en el índice especificado.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "DSCore.List.GetItemAtIndex@var[]..[],int",
+      "Replication": "Auto",
+      "Description": "Devuelve un elemento de la lista especificada que se encuentra en el índice indicado.\n\nList.GetItemAtIndex (list: var[]..[], index: int): var[]..[]"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "2189ad9d8ff14b03a537f7b7caf86b4d",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "2e0777d661db45f6ab6fc9eda014ce57",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Crea un número.",
+      "InputValue": 1.0
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 95.0,
+      "WatchHeight": 40.0,
+      "Id": "c42bb35997ce4845aac3ba87944d6b80",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "07f90122511c4d1698f462ea38c5fd68",
+          "Name": "",
+          "Description": "Nodo desde el que se mostrará la salida",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "9f4ec76d82484f79ab3a106ac244759e",
+          "Name": "",
+          "Description": "Salida del nodo",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Muestra la salida de un nodo."
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "ebc8a7a4d3ca4aed8689cee53cbfd286",
+      "End": "a162466736064a869b53e230a0fde6f0",
+      "Id": "d96904a4550448fc8687a622451233b4",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "050732f984674c55a975a393450943f1",
+      "End": "399d4a5a96474ba1a4e63980c239382d",
+      "Id": "96e7c1faca7a416dbe4df9a54f90335f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "f3b612ec34454b99bd6db2947b09df2e",
+      "End": "65ac6bebfa8347b8956668522614838c",
+      "Id": "59cfb03c163a4a6b87d8123782b38543",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "b23fad509963464ba5634cf98429ac66",
+      "End": "61c6a7dbe88b462f966f43269354738d",
+      "Id": "dba838b4912b46dca6c8ef484a239788",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "ce23bb5f5c114787bc514cb684651b59",
+      "End": "91c3e2574345439f8fc14c5155b9c0dd",
+      "Id": "ac4541e441384554b4d8419a91558c2e",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "af9467d2b7444f878772e904ef6adc1b",
+      "End": "4136bcc52f734153996d86c1855e57d9",
+      "Id": "a1ff05c557a540c7a3ae406d32faeeca",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "1d95ebede17e42a69b28b2f78c6efc21",
+      "End": "8d74624d271a4ea2b222b0cde9deda67",
+      "Id": "ea3029f40ef94ef9870769bd54764137",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "d0344de5dd8d464185e1c2511126abbc",
+      "End": "e959c712cc094030abc3477896d84e79",
+      "Id": "5f089ad4e67849e086ca3329d1a88e5f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "6efbd39fb4ca4d40b6bbb39fc38faed7",
+      "End": "04f98ee4bf324cc9b8c4a199456d0477",
+      "Id": "f10b9cf648d14e29904e4ff101c18887",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "4c967c8134254775845775bc02eb61b0",
+      "End": "d5fe3e4d4f6842619901923da9166742",
+      "Id": "b2f9370cf79549e0a43b796a8d2741f7",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "356f2b3d24724209a18d5787bb9f8b5f",
+      "End": "927465a2efde43ca85a5b96cffe0d9ca",
+      "Id": "c754eb1161a9437682d458955923f47b",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "9898ba662c0d45789181daae518e570e",
+      "End": "6293e74c7c7f4cc6bce214394519dd2c",
+      "Id": "8ee3a8b330fa4ef5b32e4c37fa3a4b31",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "91787403d5974b3bbc99fb6b1754d19c",
+      "End": "6217e747d296403a88271cb27be4d975",
+      "Id": "360664f66b7b427e9b0cd3a0f7dfc2a0",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "91787403d5974b3bbc99fb6b1754d19c",
+      "End": "cc784e524dd8455b8984d55b7bca05c1",
+      "Id": "ea0a8b807c4243d9911ccecdd77612e2",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "7143302354e540c0b5acae7ed45a7f34",
+      "End": "ec4c997edc904234a1f11fb225662eeb",
+      "Id": "5845c6c7eeeb4bfeb652f87943eebb3a",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "480f43d35bc34cd68edc3d34c20a3123",
+      "End": "bbd987f27fb04bb6a91ffedff3b1b525",
+      "Id": "17e849329ffd4e3798d90885b6f59b2c",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "51b47a11c8964704bf3450ca056d000e",
+      "End": "07f90122511c4d1698f462ea38c5fd68",
+      "Id": "0e2d36cf72fa4c86b8dd4396f47b77eb",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "2e0777d661db45f6ab6fc9eda014ce57",
+      "End": "7ae30616532e45bda0a2ce70e5cd2d42",
+      "Id": "0d9f79418d6d48839944a83577dd03b5",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "EnableLegacyPolyCurveBehavior": true,
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [
+    {
+      "ExtensionGuid": "28992e1d-abb9-417f-8b1b-05e053bee670",
+      "Name": "Propiedades",
+      "Version": "3.6",
+      "Data": {}
+    },
+    {
+      "ExtensionGuid": "DFBD9CC0-DB40-457A-939E-8C8555555A9D",
+      "Name": "Generative Design",
+      "Version": "9.1",
+      "Data": {}
+    }
+  ],
+  "Author": "",
+  "Linting": {
+    "activeLinter": "Ninguno",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.6.0.9395",
+      "RunType": "Automatic",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Vista preliminar en segundo plano",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "0cadaad24aa84990a1b7ddfa3de4e9d3",
+        "Name": "Categories",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 84.95124352039647,
+        "Y": 109.31094559950452
+      },
+      {
+        "Id": "b0e7b9fe4794495b896c1f3a475a41ff",
+        "Name": "All Elements of Category",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 391.0,
+        "Y": 102.0
+      },
+      {
+        "Id": "2a7ad98e4469416c8e15d7d3488cfd21",
+        "Name": "Ceiling Types",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 92.0,
+        "Y": 238.0
+      },
+      {
+        "Id": "438543ccd8a445df94920b93258ea4f5",
+        "Name": "Levels",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 87.0,
+        "Y": 364.0
+      },
+      {
+        "Id": "e30a02bc053d4f1a9344224444b4defc",
+        "Name": "Number",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 138.0,
+        "Y": 509.0
+      },
+      {
+        "Id": "b6178070ed0847bab85a53523b63239d",
+        "Name": "Boolean",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 121.0,
+        "Y": -17.0
+      },
+      {
+        "Id": "420cd8c5e74448fd8ea22d6f4d67db5d",
+        "Name": "List Create",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 168.0,
+        "Y": 654.0
+      },
+      {
+        "Id": "c8cc3dc1391b4264857b15ba5b935e29",
+        "Name": "String",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -154.0,
+        "Y": 564.0
+      },
+      {
+        "Id": "80761da7ea0a4a98b283ef8178b9e82b",
+        "Name": "String",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -168.0,
+        "Y": 709.0
+      },
+      {
+        "Id": "3607635929cf4eae8e5b0df9c175d79e",
+        "Name": "List Create",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 223.0,
+        "Y": 840.0
+      },
+      {
+        "Id": "f9625c55923844bbb4e21f8754474e81",
+        "Name": "Ceiling Types",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -257.0,
+        "Y": 857.0
+      },
+      {
+        "Id": "0b9cf3b6a6c04fcc9773aa447d0c7e72",
+        "Name": "Ceiling Types",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -153.0,
+        "Y": 991.0
+      },
+      {
+        "Id": "6589fc40bafa4d7b81ecd7b97a136036",
+        "Name": "Python Script",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 651.0679134705124,
+        "Y": 299.5577041377213
+      },
+      {
+        "Id": "23937a44ee72413cabb48c745074c3cb",
+        "Name": "List.GetItemAtIndex",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 963.6935893240112,
+        "Y": 119.07031163308602
+      },
+      {
+        "Id": "7974a8629666475e86e760129fdd0fa4",
+        "Name": "Number",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 853.2286537209122,
+        "Y": 417.6613588003513
+      },
+      {
+        "Id": "fd0dd4afd5134148a17e0e2196046b68",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1373.1155920917472,
+        "Y": -71.40238752376999
+      },
+      {
+        "Id": "daca4b69784f4f7187847bf19b0523a6",
+        "Name": "List.GetItemAtIndex",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1009.0217651595626,
+        "Y": 321.92707562818555
+      },
+      {
+        "Id": "2189ad9d8ff14b03a537f7b7caf86b4d",
+        "Name": "Number",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 948.5046729764745,
+        "Y": 562.8859957723614
+      },
+      {
+        "Id": "c42bb35997ce4845aac3ba87944d6b80",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1680.7174987605683,
+        "Y": 232.55253862327567
+      }
+    ],
+    "Annotations": [],
+    "X": -249.66382262916932,
+    "Y": 168.77771740519154,
+    "Zoom": 0.5205429948469708
+  }
+}
